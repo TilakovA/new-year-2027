@@ -48,12 +48,8 @@ height: 100%;
 display: block;
 z-index: 0;
 pointer-events: none;
-opacity: 0;
-transition: opacity 1.4s ease;
-}
-
-body.winter-3d-ready #winter3D {
 opacity: 1;
+transition: none;
 }
 
 body::before {
@@ -579,11 +575,7 @@ RESPONSIVE MOBILE
 @media (max-width: 600px) {
 
 #winter3D {
-    opacity: 0;
-}
-
-body.winter-3d-ready #winter3D {
-    opacity: 0.9;
+    opacity: 1;
 }
 
 .header {

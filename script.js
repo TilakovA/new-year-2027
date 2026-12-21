@@ -1640,9 +1640,14 @@ musicPanel.innerHTML = `
 
         <button id="musicPlayPause" type="button">▶ Play</button>
         <button id="musicRepeat" type="button"
-            aria-label="Repeat off" aria-pressed="false">
-            <span aria-hidden="true">🔁</span>
-            <span id="musicRepeatText">Repeat OFF</span>
+            aria-label="Repeat off" aria-pressed="false"
+            title="Repeat">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M17 2l4 4-4 4"/>
+                <path d="M3 11V9a3 3 0 0 1 3-3h15"/>
+                <path d="M7 22l-4-4 4-4"/>
+                <path d="M21 13v2a3 3 0 0 1-3 3H3"/>
+            </svg>
         </button>
 
         <label class="player-label" id="musicVolumeLabel">
@@ -1775,29 +1780,39 @@ musicStyle.textContent = `
 }
 
 #musicRepeat {
+    width: 46px;
+    height: 42px;
+    margin: 9px auto 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    width: 100%;
-    margin-top: 9px;
-    padding: 10px;
     border: 1px solid rgba(139,220,255,.25);
     border-radius: 12px;
     background: rgba(139,220,255,.08);
-    color: #a9c6e0;
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 700;
+    color: #91a9c2;
     cursor: pointer;
     transition: .25s ease;
 }
 
+#musicRepeat svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
 #musicRepeat.active {
-    border-color: rgba(139,220,255,.75);
-    background: linear-gradient(110deg,rgba(139,220,255,.2),rgba(161,140,255,.2));
-    color: #b7efff;
-    box-shadow: 0 0 15px rgba(139,220,255,.15);
+    border-color: #b7efff;
+    background: linear-gradient(110deg,#b7efff,#a18cff);
+    color: #071426;
+    box-shadow: 0 0 18px rgba(139,220,255,.35);
+}
+
+#musicRepeat:active {
+    transform: scale(.94);
 }
 
 #musicRepeat:active {
@@ -1876,12 +1891,11 @@ const musicPlayPause = $("musicPlayPause");
 const musicVolume = $("musicVolume");
 const musicStatus = $("musicStatus");
 const musicRepeat = $("musicRepeat");
-const musicRepeatText = $("musicRepeatText");
 const effectsVolumeInput = $("effectsVolume");
 const effectsToggle = $("effectsToggle");
 
 function updateRepeatButton() {
-    if (!musicRepeat || !musicRepeatText) return;
+    if (!musicRepeat) return;
 
     musicRepeat.classList.toggle("active", repeatEnabled);
     musicRepeat.setAttribute("aria-pressed", String(repeatEnabled));
@@ -1889,8 +1903,6 @@ function updateRepeatButton() {
         "aria-label",
         repeatEnabled ? "Repeat on" : "Repeat off"
     );
-    musicRepeatText.textContent =
-        repeatEnabled ? "Repeat ON" : "Repeat OFF";
 }
 
 if (musicRepeat) {
