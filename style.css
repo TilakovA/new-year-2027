@@ -32,7 +32,8 @@ min-height: 100vh;
 overflow-x: hidden;
 font-family: 'Outfit', sans-serif;
 color: var(--white);
-background: #071426;
+background:
+radial-gradient(ellipse at 50% 38%, #17365a 0%, #0b1d36 42%, #050d1d 100%);
 }
 
 /* =================================
@@ -47,6 +48,11 @@ height: 100%;
 display: block;
 z-index: 0;
 pointer-events: none;
+opacity: 0;
+transition: opacity 1.4s ease;
+}
+
+body.winter-3d-ready #winter3D {
 opacity: 1;
 }
 
@@ -265,8 +271,10 @@ text-shadow: 0 0 20px rgba(139,220,255,0.5);
 display: block;
 font-size: clamp(120px,24vw,250px);
 font-weight: 900;
-line-height: 0.95;
-letter-spacing: -9px;
+    padding: 0.04em 0.08em 0.12em;
+    overflow: visible;
+line-height: 1.08;
+letter-spacing: -4px;
 color: transparent;
 background: linear-gradient(
 180deg,
@@ -557,9 +565,9 @@ RESPONSIVE TABLET
 font-size: clamp(110px,25vw,200px);
 }
 
-.time-card {  
-    width: 105px;  
-    height: 105px;  
+.time-card {
+    width: 105px;
+    height: 105px;
 }
 
 }
@@ -570,97 +578,101 @@ RESPONSIVE MOBILE
 
 @media (max-width: 600px) {
 
-#winter3D {  
-    opacity: 0.9;  
-}  
+#winter3D {
+    opacity: 0;
+}
 
-.header {  
-    height: 70px;  
-    padding: 0 5%;  
-}  
+body.winter-3d-ready #winter3D {
+    opacity: 0.9;
+}
 
-.logo {  
-    font-size: 13px;  
-    letter-spacing: 1px;  
-}  
+.header {
+    height: 70px;
+    padding: 0 5%;
+}
 
-.language-btn,  
-.music-btn {  
-    width: 39px;  
-    height: 39px;  
-    border-radius: 12px;  
-}  
+.logo {
+    font-size: 13px;
+    letter-spacing: 1px;
+}
 
-.hero {  
-    min-height: calc(100svh - 70px);  
-    padding: 30px 15px 45px;  
-}  
+.language-btn,
+.music-btn {
+    width: 39px;
+    height: 39px;
+    border-radius: 12px;
+}
 
-.welcome-label {  
-    font-size: 11px;  
-    padding: 9px 14px;  
-    margin-bottom: 18px;  
-}  
+.hero {
+    min-height: calc(100svh - 70px);
+    padding: 30px 15px 45px;
+}
 
-.title-small {  
-    font-size: 16px;  
-    letter-spacing: 5px;  
-}  
+.welcome-label {
+    font-size: 11px;
+    padding: 9px 14px;
+    margin-bottom: 18px;
+}
 
-.year {  
-    font-size: clamp(95px,25vw,150px);  
-    letter-spacing: -5px;  
-}  
+.title-small {
+    font-size: 16px;
+    letter-spacing: 5px;
+}
 
-.hero-description {  
-    font-size: 14px;  
-    line-height: 1.7;  
-    margin: 15px auto 25px;  
-    max-width: 340px;  
-}  
+.year {
+    font-size: clamp(95px,25vw,150px);
+    letter-spacing: -2px;
+}
 
-.countdown-section {  
-    margin-top: 10px;  
-}  
+.hero-description {
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 15px auto 25px;
+    max-width: 340px;
+}
 
-.countdown-section h2 {  
-    font-size: 14px;  
-    margin-bottom: 15px;  
-}  
+.countdown-section {
+    margin-top: 10px;
+}
 
-.countdown {  
-    gap: 9px;  
-}  
+.countdown-section h2 {
+    font-size: 14px;
+    margin-bottom: 15px;
+}
 
-.time-card {  
-    width: calc(50% - 6px);  
-    max-width: 125px;  
-    height: 90px;  
-    border-radius: 17px;  
-}  
+.countdown {
+    gap: 9px;
+}
 
-.time-card span {  
-    font-size: 31px;  
-}  
+.time-card {
+    width: calc(50% - 6px);
+    max-width: 125px;
+    height: 90px;
+    border-radius: 17px;
+}
 
-.time-card small {  
-    font-size: 9px;  
-}  
+.time-card span {
+    font-size: 31px;
+}
 
-.hero-buttons {  
-    gap: 10px;  
-    margin-top: 25px;  
-}  
+.time-card small {
+    font-size: 9px;
+}
 
-.primary-btn,  
-.secondary-btn {  
-    padding: 14px 17px;  
-    font-size: 12px;  
-    border-radius: 13px;  
-}  
+.hero-buttons {
+    gap: 10px;
+    margin-top: 25px;
+}
 
-.footer {  
-    padding: 20px 10px;  
+.primary-btn,
+.secondary-btn {
+    padding: 14px 17px;
+    font-size: 12px;
+    border-radius: 13px;
+}
+
+.footer {
+    padding: 20px 10px;
 }
 
 }
@@ -671,32 +683,33 @@ SMALL MOBILE
 
 @media (max-width: 360px) {
 
-.hero {  
-    padding-left: 10px;  
-    padding-right: 10px;  
-}  
+.hero {
+    padding-left: 10px;
+    padding-right: 10px;
+}
 
-.year {  
-    font-size: 90px;  
-}  
+.year {
+    font-size: 90px;
+letter-spacing: -1px;
+}
 
-.title-small {  
-    font-size: 14px;  
-    letter-spacing: 4px;  
-}  
+.title-small {
+    font-size: 14px;
+    letter-spacing: 4px;
+}
 
-.time-card {  
-    height: 80px;  
-}  
+.time-card {
+    height: 80px;
+}
 
-.time-card span {  
-    font-size: 27px;  
-}  
+.time-card span {
+    font-size: 27px;
+}
 
-.primary-btn,  
-.secondary-btn {  
-    padding: 12px;  
-    font-size: 11px;  
+.primary-btn,
+.secondary-btn {
+    padding: 12px;
+    font-size: 11px;
 }
 
 }
@@ -753,33 +766,33 @@ position: absolute;
 top: 17px;
 right: 17px;
 
-width: 34px;  
-height: 34px;  
+width: 34px;
+height: 34px;
 
-display: flex;  
-align-items: center;  
-justify-content: center;  
+display: flex;
+align-items: center;
+justify-content: center;
 
-border: 1px solid rgba(139, 220, 255, 0.3);  
-border-radius: 50%;  
+border: 1px solid rgba(139, 220, 255, 0.3);
+border-radius: 50%;
 
-background: rgba(139, 220, 255, 0.10);  
-color: #d9f4ff;  
+background: rgba(139, 220, 255, 0.10);
+color: #d9f4ff;
 
-font-size: 19px;  
-font-weight: 300;  
-line-height: 1;  
+font-size: 19px;
+font-weight: 300;
+line-height: 1;
 
-cursor: pointer;  
+cursor: pointer;
 
-backdrop-filter: blur(12px);  
--webkit-backdrop-filter: blur(12px);  
+backdrop-filter: blur(12px);
+-webkit-backdrop-filter: blur(12px);
 
-transition:  
-    transform .3s cubic-bezier(.2,.8,.2,1),  
-    background .3s ease,  
-    box-shadow .3s ease,  
-    border-color .3s ease;  
+transition:
+    transform .3s cubic-bezier(.2,.8,.2,1),
+    background .3s ease,
+    box-shadow .3s ease,
+    border-color .3s ease;
 
 animation: closeAppear .45s ease both;
 
@@ -815,11 +828,11 @@ align-items: center;
 justify-content: center;
 gap: 9px;
 
-min-height: 46px;  
+min-height: 46px;
 
-font-family: inherit;  
-font-size: 12px;  
-font-weight: 700;  
+font-family: inherit;
+font-size: 12px;
+font-weight: 700;
 
 transition: all .25s ease;
 
@@ -830,10 +843,10 @@ width: 19px;
 height: 19px;
 flex-shrink: 0;
 
-fill: none;  
-stroke: currentColor;  
-stroke-width: 1.8;  
-stroke-linecap: round;  
+fill: none;
+stroke: currentColor;
+stroke-width: 1.8;
+stroke-linecap: round;
 stroke-linejoin: round;
 
 }

@@ -462,6 +462,7 @@ window.addEventListener("pointermove", (event) => {
 // =========================================
 
 const clock = new THREE.Clock();
+let hasShownScene = false;
 
 function animate() {
     requestAnimationFrame(animate);
@@ -512,6 +513,11 @@ function animate() {
     stars.rotation.y = Math.sin(elapsed * 0.04) * 0.025;
 
     renderer.render(scene, camera);
+
+    if (!hasShownScene) {
+        document.body.classList.add("winter-3d-ready");
+        hasShownScene = true;
+    }
 }
 
 animate();

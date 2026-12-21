@@ -182,7 +182,14 @@ function applyLanguage() {
 
     if ($("languageBtn")) {
         $("languageBtn").textContent =
-            currentLanguage === "uz" ? "EN" : "UZ";
+            currentLanguage.toUpperCase();
+
+        $("languageBtn").setAttribute(
+            "aria-label",
+            currentLanguage === "uz"
+                ? "Til: O‘zbekcha"
+                : "Language: English"
+        );
     }
 
     document.documentElement.lang = currentLanguage;
