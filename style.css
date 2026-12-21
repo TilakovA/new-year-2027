@@ -15,11 +15,13 @@ PREMIUM FULLSCREEN EDITION
 --border: rgba(255,255,255,0.17);
 }
 
-- {
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
-  }
+}
 
 html {
 scroll-behavior: smooth;

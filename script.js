@@ -401,6 +401,7 @@ document.body.appendChild(fireworkCanvas);
 
 const ctx = fireworkCanvas.getContext("2d");
 let particles = [];
+let fireworksFrame = null;
 
 function resizeFireworks() {
     const ratio = Math.min(window.devicePixelRatio || 1, 2);
@@ -437,6 +438,10 @@ function createFirework(x, y) {
     }
 
     playNoise(0.35, 0.16);
+
+    if (fireworksFrame === null) {
+        fireworksFrame = requestAnimationFrame(animateFireworks);
+    }
 }
 
 function animateFireworks() {
@@ -461,10 +466,13 @@ function animateFireworks() {
     ctx.globalAlpha = 1;
     particles = particles.filter(p => p.alpha > 0);
 
-    requestAnimationFrame(animateFireworks);
+    if (particles.length > 0) {
+        fireworksFrame = requestAnimationFrame(animateFireworks);
+    } else {
+        ctx.clearRect(0, 0, innerWidth, innerHeight);
+        fireworksFrame = null;
+    }
 }
-
-animateFireworks();
 
 function launchFireworks(amount = 5) {
     playEffect("celebrate");
