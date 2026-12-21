@@ -1639,6 +1639,13 @@ musicPanel.innerHTML = `
         </div>
 
         <button id="musicPlayPause" type="button">▶ Play</button>
+        <label class="player-label" for="musicTrack">Choose a song</label>
+        <select id="musicTrack" aria-label="Choose a song">
+            <option value="0">A Christmas Ball</option>
+            <option value="1">Silent Night</option>
+            <option value="2">We Wish You a Merry Christmas</option>
+            <option value="3">Snowfall</option>
+        </select>
         <button id="musicRepeat" type="button"
             aria-label="Repeat off" aria-pressed="false"
             title="Repeat">
@@ -1866,6 +1873,25 @@ musicStyle.textContent = `
     cursor: pointer;
 }
 
+
+#musicTrack {
+    width: 100%;
+    margin-top: 7px;
+    padding: 11px;
+    border: 1px solid rgba(139,220,255,.3);
+    border-radius: 10px;
+    background: rgba(15,30,55,.92);
+    color: #dff6ff;
+    font-size: 12px;
+    outline: none;
+    cursor: pointer;
+}
+
+#musicTrack option {
+    background: #101d35;
+    color: #dff6ff;
+}
+
 #musicStatus {
     margin-top: 15px;
     color: #9fc7e5;
@@ -1891,6 +1917,52 @@ document.head.appendChild(musicStyle);
 const musicPlayPause = $("musicPlayPause");
 const musicVolume = $("musicVolume");
 const musicStatus = $("musicStatus");
+const musicTrack = $("musicTrack");
+
+const musicTracks = [
+    "https://commons.wikimedia.org/wiki/Special:Redirect/file/TRG_Banks_-_A_Christmas_ball.ogg",
+    "https://commons.wikimedia.org/wiki/Special:Redirect/file/Silent_Night_%28choral%29.ogg",
+    "https://commons.wikimedia.org/wiki/Special:Redirect/file/Anonimo_-_We_Wish_You_a_Merry_Christmas.ogg",
+    "https://commons.wikimedia.org/wiki/Special:Redirect/file/TRG_Banks_-_03_-_Snowfall.ogg"
+];
+
+if (musicTrack) {
+    musicTrack.addEventListener("change", async () => {
+        const wasPlaying = musicPlaying;
+        music.pause();
+        music.src = musicTracks[Number(musicTrack.value)];
+        music.load();
+        musicStatus.textContent = "Loading selected song...";
+
+        if (wasPlaying) {
+            try {
+                await music.play();
+            } catch (error) {
+                musicStatus.textContent =
+                    translations[currentLanguage].unavailable;
+                console.error("Track playback error:", error);
+            }
+        } else {
+            musicStatus.textContent = translations[currentLanguage].ready;
+        }
+    });
+}
+
+music.addEventListener("ended", async () => {
+    if (repeatEnabled || !musicTrack) return;
+
+    musicTrack.value = String(
+        (Number(musicTrack.value) + 1) % musicTracks.length
+    );
+    music.src = musicTracks[Number(musicTrack.value)];
+    music.load();
+
+    try {
+        await music.play();
+    } catch (error) {
+        console.error("Next track error:", error);
+    }
+});
 const musicRepeat = $("musicRepeat");
 const effectsVolumeInput = $("effectsVolume");
 const effectsToggle = $("effectsToggle");
