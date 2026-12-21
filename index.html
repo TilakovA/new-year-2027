@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071426">
+    <meta name="description" content="Magical Winter — 2027 yilni sehrli tarzda kutib oling!">
+    <title>New Year 2027 | Magical Winter</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- 3D Magical Winter World -->
+<canvas id="winter3D"></canvas>
+
+    <!-- Snow animation -->
+    <div class="snow-container" id="snow"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <a href="#" class="logo">
+            <span>✦</span> NEW YEAR <strong>2027</strong>
+        </a>
+
+        <div class="header-actions">
+            <button class="language-btn" id="languageBtn">
+                EN
+            </button>
+            <button class="music-btn" id="musicBtn" aria-label="Music">
+                ♪
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Hero -->
+    <main class="hero">
+
+        <div class="hero-content">
+
+            <div class="welcome-label" id="welcomeLabel">
+                ✨ Sehrli qish olamiga xush kelibsiz
+            </div>
+
+            <h1 class="hero-title">
+                <span class="title-small" id="titleSmall">
+                    HAPPY NEW YEAR
+                </span>
+
+                <span class="year">2027</span>
+            </h1>
+
+            <p class="hero-description" id="heroDescription">
+                Yangi orzular, yangi umidlar va unutilmas lahzalar
+                sari birgalikda qadam qo‘yamiz.
+            </p>
+
+            <!-- Countdown -->
+            <section class="countdown-section">
+                <h2 id="countdownTitle">
+                    Yangi yilgacha qolgan vaqt
+                </h2>
+
+                <div class="countdown" id="countdown">
+
+                    <div class="time-card">
+                        <span id="days">00</span>
+                        <small id="daysLabel">KUN</small>
+                    </div>
+
+                    <div class="time-card">
+                        <span id="hours">00</span>
+                        <small id="hoursLabel">SOAT</small>
+                    </div>
+
+                    <div class="time-card">
+                        <span id="minutes">00</span>
+                        <small id="minutesLabel">DAQIQA</small>
+                    </div>
+
+                    <div class="time-card">
+                        <span id="seconds">00</span>
+                        <small id="secondsLabel">SONIYA</small>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Actions -->
+            <div class="hero-buttons">
+                <button class="primary-btn" id="celebrateBtn">
+                    ✨ Bayramni his etish
+                </button>
+
+                <button class="secondary-btn" id="greetingBtn">
+                    ♡ Tabrik yaratish
+                </button>
+            </div>
+
+        </div>
+
+        <!-- Winter decorations -->
+        <div class="winter-decoration">
+            <div class="moon"></div>
+            <div class="tree tree-back">🎄</div>
+            <div class="tree tree-front">🎄</div>
+            <div class="ground"></div>
+        </div>
+
+    </main>
+
+    <!-- Greeting Modal -->
+    <div class="modal" id="greetingModal">
+        <div class="modal-content">
+
+            <button class="close-modal" id="closeModal">
+                ×
+            </button>
+
+            <h2 id="modalTitle">🎁 Maxsus tabrik</h2>
+
+            <p id="modalDescription">
+                Kimga tabrik yubormoqchisiz?
+            </p>
+
+            <input
+                type="text"
+                id="recipientName"
+                placeholder="Ismni kiriting..."
+                maxlength="40"
+            >
+
+            <button class="primary-btn" id="createGreeting">
+                Tabrik yaratish
+            </button>
+
+            <div id="greetingResult"></div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>
+            Made with <span>♥</span> for 2027
+        </p>
+        <p>© 2026–2027 Magical Winter</p>
+    </footer>
+
+    <script src="script.js"></script>
+  <script type="module" src="winter3d.js"></script>
+
+</body>
+</html>
