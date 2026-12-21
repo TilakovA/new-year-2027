@@ -1611,7 +1611,8 @@ const music = new Audio(
     "https://commons.wikimedia.org/wiki/Special:Redirect/file/TRG_Banks_-_A_Christmas_ball.ogg"
 );
 
-music.loop = true;
+let repeatEnabled = false;
+music.loop = repeatEnabled;
 music.volume = 0.5;
 music.preload = "none";
 
@@ -1631,6 +1632,11 @@ musicPanel.innerHTML = `
         </div>
 
         <button id="musicPlayPause" type="button">▶ Play</button>
+        <button id="musicRepeat" type="button"
+            aria-label="Repeat off" aria-pressed="false">
+            <span aria-hidden="true">🔁</span>
+            <span id="musicRepeatText">Repeat OFF</span>
+        </button>
 
         <label class="player-label" id="musicVolumeLabel">
             Music volume
@@ -1761,6 +1767,36 @@ musicStyle.textContent = `
     transform: scale(.97);
 }
 
+#musicRepeat {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: 9px;
+    padding: 10px;
+    border: 1px solid rgba(139,220,255,.25);
+    border-radius: 12px;
+    background: rgba(139,220,255,.08);
+    color: #a9c6e0;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+#musicRepeat.active {
+    border-color: rgba(139,220,255,.75);
+    background: linear-gradient(110deg,rgba(139,220,255,.2),rgba(161,140,255,.2));
+    color: #b7efff;
+    box-shadow: 0 0 15px rgba(139,220,255,.15);
+}
+
+#musicRepeat:active {
+    transform: scale(.97);
+}
+
 .player-label {
     display: block;
     margin-top: 16px;
@@ -1832,8 +1868,34 @@ document.head.appendChild(musicStyle);
 const musicPlayPause = $("musicPlayPause");
 const musicVolume = $("musicVolume");
 const musicStatus = $("musicStatus");
+const musicRepeat = $("musicRepeat");
+const musicRepeatText = $("musicRepeatText");
 const effectsVolumeInput = $("effectsVolume");
 const effectsToggle = $("effectsToggle");
+
+function updateRepeatButton() {
+    if (!musicRepeat || !musicRepeatText) return;
+
+    musicRepeat.classList.toggle("active", repeatEnabled);
+    musicRepeat.setAttribute("aria-pressed", String(repeatEnabled));
+    musicRepeat.setAttribute(
+        "aria-label",
+        repeatEnabled ? "Repeat on" : "Repeat off"
+    );
+    musicRepeatText.textContent =
+        repeatEnabled ? "Repeat ON" : "Repeat OFF";
+}
+
+if (musicRepeat) {
+    musicRepeat.addEventListener("click", () => {
+        repeatEnabled = !repeatEnabled;
+        music.loop = repeatEnabled;
+        updateRepeatButton();
+        playEffect("click");
+    });
+}
+
+updateRepeatButton();
 
 function updateMusicLanguage() {
     const t = translations[currentLanguage];
