@@ -1780,7 +1780,8 @@ musicStyle.textContent = `
 }
 
 #musicRepeat {
-    width: 56px;
+    width: 76px;
+    min-width: 76px;
     height: 42px;
     margin: 9px auto 0;
     display: flex;
