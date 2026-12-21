@@ -1630,42 +1630,63 @@ musicPanel.id = "musicPanel";
 
 musicPanel.innerHTML = `
     <div class="music-panel-inner">
-        <div class="music-info">
-            <span class="music-icon">♫</span>
-            <div>
-                <strong id="musicTitle">Magical Winter</strong>
-                <small id="musicSubtitle">Christmas Instrumental</small>
+        <div class="music-header">
+            <div class="music-info">
+                <span class="music-icon">♫</span>
+                <div>
+                    <strong id="musicTitle">Magical Winter</strong>
+                    <small id="musicSubtitle">Christmas Instrumental</small>
+                </div>
             </div>
+            <span class="music-live"><i></i> MUSIC</span>
         </div>
 
-        <button id="musicPlayPause" type="button">▶ Play</button>
-        <label class="player-label" for="musicTrack">Choose a song</label>
-        <select id="musicTrack" aria-label="Choose a song">
-            <option value="0">A Christmas Ball</option>
-            <option value="1">Silent Night</option>
-            <option value="2">We Wish You a Merry Christmas</option>
-            <option value="3">Snowfall</option>
-        </select>
-        <button id="musicRepeat" type="button"
-            aria-label="Repeat off" aria-pressed="false"
-            title="Repeat">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M17 2l4 4-4 4"/>
-                <path d="M3 11V9a3 3 0 0 1 3-3h15"/>
-                <path d="M7 22l-4-4 4-4"/>
-                <path d="M21 13v2a3 3 0 0 1-3 3H3"/>
-            </svg>
-        </button>
+        <div class="music-section-label">YOUR PLAYLIST</div>
 
-        <label class="player-label" id="musicVolumeLabel">
-            Music volume
-        </label>
+        <div class="music-track-wrap">
+            <span class="track-note">♫</span>
+            <select id="musicTrack" aria-label="Choose a song">
+                <option value="0">A Christmas Ball</option>
+                <option value="1">Silent Night</option>
+                <option value="2">We Wish You a Merry Christmas</option>
+                <option value="3">Snowfall</option>
+            </select>
+            <span class="track-arrow">⌄</span>
+        </div>
 
-        <div class="volume-control">
-            <span>🔈</span>
+        <div class="music-controls">
+            <button id="musicPlayPause" type="button"
+                aria-label="Play music">▶</button>
+            <button id="musicRepeat" type="button"
+                aria-label="Repeat off" aria-pressed="false"
+                title="Repeat">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M17 2l4 4-4 4"/>
+                    <path d="M3 11V9a3 3 0 0 1 3-3h15"/>
+                    <path d="M7 22l-4-4 4-4"/>
+                    <path d="M21 13v2a3 3 0 0 1-3 3H3"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="music-volume-heading">
+            <label for="musicVolume" id="musicVolumeLabel">Music volume</label>
+            <span id="musicVolumeValue">50%</span>
+        </div>
+
+        <div class="volume-control music-main-volume">
+            <span>♩</span>
             <input id="musicVolume" type="range" min="0" max="100"
                 value="50" aria-label="Music volume">
-            <span>🔊</span>
+        </div>
+
+        <div class="now-playing">
+            <span class="now-playing-icon">♫</span>
+            <div class="now-playing-text">
+                <small>NOW PLAYING</small>
+                <strong id="musicNowPlaying">A Christmas Ball</strong>
+            </div>
+            <span class="now-playing-bars">▮ ▮ ▮</span>
         </div>
 
         <div class="effects-settings">
@@ -1675,11 +1696,9 @@ musicPanel.innerHTML = `
                     Effects enabled
                 </button>
             </div>
-
             <label class="player-label" id="effectsVolumeLabel">
                 Effects volume
             </label>
-
             <div class="volume-control">
                 <span>🔈</span>
                 <input id="effectsVolume" type="range" min="0"
@@ -1690,7 +1709,7 @@ musicPanel.innerHTML = `
 
         <p id="musicStatus">Ready to play</p>
     </div>
-`;
+`;;
 
 document.body.appendChild(musicPanel);
 
@@ -1705,28 +1724,42 @@ musicStyle.textContent = `
     position: fixed;
     top: 95px;
     right: 7%;
-    width: 300px;
-    max-width: 90%;
+    width: 320px;
+    max-width: calc(100vw - 28px);
     z-index: 80;
     opacity: 0;
     visibility: hidden;
-    transform: translateY(-10px);
-    transition: .3s ease;
+    transform: translateY(-12px) scale(.98);
+    transition: opacity .3s ease, transform .3s ease, visibility .3s;
 }
 
 #musicPanel.active {
     opacity: 1;
     visibility: visible;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
 }
 
 .music-panel-inner {
-    padding: 20px;
-    border: 1px solid rgba(139,220,255,.3);
-    border-radius: 20px;
-    background: rgba(9,24,48,.96);
-    backdrop-filter: blur(20px);
-    box-shadow: 0 15px 50px rgba(0,0,0,.4);
+    position: relative;
+    overflow: hidden;
+    padding: 16px;
+    border: 1px solid rgba(112,194,255,.48);
+    border-radius: 23px;
+    background:
+        radial-gradient(ellipse at 85% 0%,rgba(76,95,255,.2),transparent 48%),
+        linear-gradient(145deg,rgba(8,24,58,.97),rgba(5,13,38,.98));
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    box-shadow: 0 18px 55px rgba(0,0,0,.48),
+                0 0 28px rgba(49,139,255,.13),
+                inset 0 1px rgba(255,255,255,.08);
+}
+
+.music-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
 }
 
 .music-info {
@@ -1734,27 +1767,26 @@ musicStyle.textContent = `
     align-items: center;
     gap: 12px;
     color: white;
+    min-width: 0;
 }
 
 .music-icon {
-    width: 43px;
-    height: 43px;
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
     display: grid;
     place-items: center;
-    border-radius: 13px;
+    border-radius: 14px;
     color: #071426;
-    background: linear-gradient(135deg,#b7efff,#a18cff);
-    font-size: 25px;
+    background: linear-gradient(135deg,#9deaff,#a18cff);
+    font-size: 27px;
+    box-shadow: 0 0 22px rgba(105,178,255,.3);
     animation: musicGlow 2s infinite alternate;
 }
 
 @keyframes musicGlow {
-    from {
-        box-shadow: 0 0 5px rgba(139,220,255,.2);
-    }
-    to {
-        box-shadow: 0 0 22px rgba(139,220,255,.7);
-    }
+    from { box-shadow: 0 0 7px rgba(139,220,255,.2); }
+    to { box-shadow: 0 0 23px rgba(139,220,255,.65); }
 }
 
 .music-info strong,
@@ -1762,49 +1794,152 @@ musicStyle.textContent = `
     display: block;
 }
 
+.music-info strong {
+    font-size: 16px;
+    letter-spacing: .2px;
+}
+
 .music-info small {
-    margin-top: 4px;
-    color: #a9c6e0;
+    margin-top: 5px;
+    color: #a9c6e8;
     font-size: 11px;
 }
 
-#musicPlayPause {
-    width: 100%;
-    margin-top: 18px;
-    padding: 12px;
-    border: none;
-    border-radius: 12px;
-    background: linear-gradient(110deg,#b7efff,#a18cff);
-    color: #071426;
-    font-family: inherit;
+.music-live {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 9px;
+    border: 1px solid rgba(83,219,163,.25);
+    border-radius: 20px;
+    color: #a6f5d1;
+    font-size: 9px;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.music-live i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #47e6a2;
+    box-shadow: 0 0 9px #47e6a2;
+}
+
+.music-section-label {
+    margin-top: 25px;
+    margin-bottom: 9px;
+    color: #8eafd4;
+    font-size: 9px;
     font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.music-track-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    border: 1px solid rgba(107,192,255,.55);
+    border-radius: 13px;
+    background: linear-gradient(110deg,rgba(17,78,190,.65),rgba(25,39,104,.72));
+    box-shadow: 0 0 17px rgba(44,132,255,.12);
+}
+
+.track-note {
+    padding-left: 13px;
+    color: #b9eaff;
+    font-size: 20px;
+    pointer-events: none;
+}
+
+#musicTrack {
+    width: 100%;
+    min-width: 0;
+    padding: 14px 30px 14px 10px;
+    border: 0;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+    color: #f1f8ff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
     cursor: pointer;
-    transition: transform .2s ease;
 }
 
-#musicPlayPause:active {
-    transform: scale(.97);
+#musicTrack option {
+    background: #101d3e;
+    color: #eaf5ff;
 }
 
-#musicRepeat {
-    width: 96px;
-    min-width: 96px;
-    height: 42px;
-    margin: 9px auto 0;
+.track-arrow {
+    position: absolute;
+    right: 13px;
+    color: #d6ecff;
+    font-size: 22px;
+    pointer-events: none;
+}
+
+.music-controls {
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 1px solid rgba(139,220,255,.25);
-    border-radius: 12px;
-    background: rgba(139,220,255,.08);
-    color: #91a9c2;
+    gap: 22px;
+    margin: 23px 0 22px;
+}
+
+#musicPlayPause,
+#musicRepeat {
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(119,179,255,.65);
+    border-radius: 50%;
+    background: rgba(18,39,91,.65);
+    color: #eaf5ff;
     cursor: pointer;
-    transition: .25s ease;
+    transition: .22s ease;
+}
+
+#musicPlayPause {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    line-height: 1;
+    text-align: center;
+
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+    border: 1px solid rgba(119,179,255,.65);
+    background: rgba(18,39,91,.65);
+    box-shadow: none;
+    color: #a9c8ed;
+    font-size: 21px;
+}
+
+#musicPlayPause:not(.active) {
+    text-indent: 2px;
+}
+
+#musicPlayPause.active {
+    border: 2px solid #8edcff;
+    background: linear-gradient(145deg,#087be8,#3635a8);
+    color: #ffffff;
+    box-shadow: 0 0 23px rgba(55,142,255,.4),
+                inset 0 0 15px rgba(255,255,255,.12);
+}
+
+#musicRepeat {
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+    color: #a9c8ed;
 }
 
 #musicRepeat svg {
-    width: 21px;
-    height: 21px;
+    width: 23px;
+    height: 23px;
     fill: none;
     stroke: currentColor;
     stroke-width: 1.9;
@@ -1813,44 +1948,98 @@ musicStyle.textContent = `
 }
 
 #musicRepeat.active {
-    border-color: #b7efff;
-    background: linear-gradient(110deg,#b7efff,#a18cff);
-    color: #071426;
-    box-shadow: 0 0 18px rgba(139,220,255,.35);
+    border: 2px solid #8edcff;
+    background: linear-gradient(145deg,#087be8,#3635a8);
+    color: #ffffff;
+    box-shadow: 0 0 23px rgba(55,142,255,.4),
+                inset 0 0 15px rgba(255,255,255,.12);
 }
 
+#musicPlayPause:active,
 #musicRepeat:active {
     transform: scale(.94);
 }
 
-#musicRepeat:active {
-    transform: scale(.97);
+.music-volume-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 9px;
+    color: #b9d6f2;
+    font-size: 11px;
 }
 
-.player-label {
-    display: block;
-    margin-top: 16px;
-    margin-bottom: 7px;
-    color: #b8d6ec;
-    font-size: 11px;
+#musicVolumeValue {
+    color: #e5f4ff;
+    font-size: 12px;
+    font-weight: 800;
 }
 
 .volume-control {
     display: flex;
     align-items: center;
-    gap: 9px;
-    color: white;
+    gap: 11px;
+    color: #c4e3ff;
 }
 
 .volume-control input {
     width: 100%;
-    accent-color: #8bdcff;
+    min-width: 0;
+    accent-color: #51caff;
     cursor: pointer;
 }
 
+.music-main-volume input {
+    height: 5px;
+}
+
+.now-playing {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 21px;
+    padding: 13px;
+    border: 1px solid rgba(105,157,255,.38);
+    border-radius: 15px;
+    background: linear-gradient(110deg,rgba(15,46,110,.7),rgba(28,26,83,.7));
+}
+
+.now-playing-icon {
+    color: #42caff;
+    font-size: 23px;
+}
+
+.now-playing-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    flex: 1;
+}
+
+.now-playing-text small {
+    color: #8daed5;
+    font-size: 8px;
+    letter-spacing: 1.5px;
+}
+
+.now-playing-text strong {
+    overflow: hidden;
+    color: #f0f7ff;
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.now-playing-bars {
+    color: #46caff;
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
 .effects-settings {
-    margin-top: 18px;
-    padding-top: 15px;
+    margin-top: 17px;
+    padding-top: 14px;
     border-top: 1px solid rgba(139,220,255,.18);
 }
 
@@ -1873,40 +2062,34 @@ musicStyle.textContent = `
     cursor: pointer;
 }
 
-
-#musicTrack {
-    width: 100%;
-    margin-top: 7px;
-    padding: 11px;
-    border: 1px solid rgba(139,220,255,.3);
-    border-radius: 10px;
-    background: rgba(15,30,55,.92);
-    color: #dff6ff;
-    font-size: 12px;
-    outline: none;
-    cursor: pointer;
-}
-
-#musicTrack option {
-    background: #101d35;
-    color: #dff6ff;
+.player-label {
+    display: block;
+    margin-top: 12px;
+    margin-bottom: 7px;
+    color: #b8d6ec;
+    font-size: 11px;
 }
 
 #musicStatus {
-    margin-top: 15px;
+    margin: 12px 0 0;
     color: #9fc7e5;
-    font-size: 11px;
+    font-size: 10px;
     text-align: center;
 }
 
 @media(max-width:600px) {
     #musicPanel {
         top: 82px;
-        right: 5%;
-        width: 300px;
+        right: 14px;
+        width: 320px;
+        max-width: calc(100vw - 28px);
+    }
+
+    .music-panel-inner {
+        padding: 15px;
     }
 }
-`;
+`;;
 
 document.head.appendChild(musicStyle);
 
@@ -1918,6 +2101,18 @@ const musicPlayPause = $("musicPlayPause");
 const musicVolume = $("musicVolume");
 const musicStatus = $("musicStatus");
 const musicTrack = $("musicTrack");
+const musicNowPlaying = $("musicNowPlaying");
+const musicVolumeValue = $("musicVolumeValue");
+
+function updateNowPlaying() {
+    if (musicNowPlaying && musicTrack) {
+        musicNowPlaying.textContent =
+            musicTrack.options[musicTrack.selectedIndex].text;
+    }
+}
+
+updateNowPlaying();
+
 
 const musicTracks = [
     "https://commons.wikimedia.org/wiki/Special:Redirect/file/TRG_Banks_-_A_Christmas_ball.ogg",
@@ -1928,6 +2123,7 @@ const musicTracks = [
 
 if (musicTrack) {
     musicTrack.addEventListener("change", async () => {
+        updateNowPlaying();
         const wasPlaying = musicPlaying;
         music.pause();
         music.src = musicTracks[Number(musicTrack.value)];
@@ -1954,6 +2150,7 @@ music.addEventListener("ended", async () => {
     musicTrack.value = String(
         (Number(musicTrack.value) + 1) % musicTracks.length
     );
+    updateNowPlaying();
     music.src = musicTracks[Number(musicTrack.value)];
     music.load();
 
@@ -1999,7 +2196,10 @@ function updateMusicLanguage() {
     setText("effectsTitle", t.effects);
 
     if (musicPlayPause) {
-        musicPlayPause.textContent = musicPlaying ? t.pause : t.play;
+        musicPlayPause.textContent = musicPlaying ? "Ⅱ" : "▶";
+        musicPlayPause.setAttribute(
+            "aria-label", musicPlaying ? t.pause : t.play
+        );
     }
 
     if (musicStatus) {
@@ -2024,8 +2224,7 @@ if (musicPlayPause) {
                 await music.play();
 
                 musicPlaying = true;
-                musicPlayPause.textContent =
-                    translations[currentLanguage].pause;
+                musicPlayPause.textContent = "Ⅱ";
 
                 musicStatus.textContent =
                     translations[currentLanguage].playing;
@@ -2043,8 +2242,7 @@ if (musicPlayPause) {
             music.pause();
             musicPlaying = false;
 
-            musicPlayPause.textContent =
-                translations[currentLanguage].play;
+            musicPlayPause.textContent = "▶";
 
             musicStatus.textContent =
                 translations[currentLanguage].paused;
@@ -2057,6 +2255,9 @@ if (musicPlayPause) {
 if (musicVolume) {
     musicVolume.addEventListener("input", () => {
         music.volume = Number(musicVolume.value) / 100;
+        if (musicVolumeValue) {
+            musicVolumeValue.textContent = musicVolume.value + "%";
+        }
     });
 }
 
@@ -2066,22 +2267,25 @@ music.addEventListener("waiting", () => {
 
 music.addEventListener("playing", () => {
     musicPlaying = true;
+    musicPlayPause.classList.add("active");
     musicStatus.textContent = translations[currentLanguage].playing;
-    musicPlayPause.textContent = translations[currentLanguage].pause;
+    musicPlayPause.textContent = "Ⅱ";
     setText("musicBtn", "♫");
 });
 
 music.addEventListener("pause", () => {
     musicPlaying = false;
+    musicPlayPause.classList.remove("active");
     musicStatus.textContent = translations[currentLanguage].paused;
-    musicPlayPause.textContent = translations[currentLanguage].play;
+    musicPlayPause.textContent = "▶";
     setText("musicBtn", "♪");
 });
 
 music.addEventListener("error", () => {
     musicPlaying = false;
+    musicPlayPause.classList.remove("active");
     musicStatus.textContent = translations[currentLanguage].unavailable;
-    musicPlayPause.textContent = translations[currentLanguage].play;
+    musicPlayPause.textContent = "▶";
     setText("musicBtn", "♪");
 });
 
