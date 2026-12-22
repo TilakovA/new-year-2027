@@ -598,11 +598,11 @@ const studioThemes = {
 
 const studioMessages = {
     uz: [
-        "Yangi yil senga cheksiz baxt, mustahkam sog‘lik, omad va ulkan muvaffaqiyatlar olib kelsin!\n\nBarcha orzularing amalga oshsin! ❤️",
+        "Yangi yil Sizga cheksiz baxt, mustahkam sog‘lik, omad va ulkan muvaffaqiyatlar olib kelsin!\n\nBarcha orzularingiz amalga oshsin! ❤️",
         "Yangi yilda qalbing quvonchga, xonadoning fayz-u barakaga to‘lsin! Har bir kuning unutilmas bo‘lsin! ✨",
-        "2027 yil senga yangi imkoniyatlar, katta zafarlar va go‘zal xotiralar olib kelsin! 🎄",
+        "2027 yil Sizga yangi imkoniyatlar, katta zafarlar va go‘zal xotiralar olib kelsin! 🎄",
         "Yangi yil hayotingda yangi sahifa ochsin. Barcha ezgu niyatlaring ro‘yobga chiqsin! 💫",
-        "Senga tinchlik, mehr, sog‘lik va cheksiz omad tilayman! Yangi yiling muborak! ❤️"
+        "Sizga tinchlik, mehr, sog‘lik va cheksiz omad tilayman! Yangi yilingiz muborak! ❤️"
     ],
 
     en: [
@@ -1614,14 +1614,12 @@ if ($("studioDownload")) {
 // 20. PREMIUM MUSIC PLAYER
 // ==========================================
 
-const music = new Audio(
-    "https://commons.wikimedia.org/wiki/Special:Redirect/file/TRG_Banks_-_A_Christmas_ball.ogg"
-);
+const music = new Audio("music/jingle-bells.mp3");
 
 let repeatEnabled = false;
 music.loop = repeatEnabled;
 music.volume = 0.5;
-music.preload = "none";
+music.preload = "auto";
 
 let musicPlaying = false;
 
@@ -1646,7 +1644,7 @@ musicPanel.innerHTML = `
         <div class="music-track-wrap">
             <span class="track-note">♫</span>
             <select id="musicTrack" aria-label="Choose a song">
-                <option value="0">A Christmas Ball</option>
+                <option value="0">Jingle Bells — Instrumental</option>
                 <option value="1">Silent Night</option>
                 <option value="2">We Wish You a Merry Christmas</option>
                 <option value="3">Snowfall</option>
@@ -1684,7 +1682,7 @@ musicPanel.innerHTML = `
             <span class="now-playing-icon">♫</span>
             <div class="now-playing-text">
                 <small>NOW PLAYING</small>
-                <strong id="musicNowPlaying">A Christmas Ball</strong>
+                <strong id="musicNowPlaying">Jingle Bells — Instrumental</strong>
             </div>
             <span class="now-playing-bars">▮ ▮ ▮</span>
         </div>
@@ -2115,7 +2113,7 @@ updateNowPlaying();
 
 
 const musicTracks = [
-    "https://commons.wikimedia.org/wiki/Special:Redirect/file/TRG_Banks_-_A_Christmas_ball.ogg",
+    "music/jingle-bells.mp3",
     "https://commons.wikimedia.org/wiki/Special:Redirect/file/Silent_Night_%28choral%29.ogg",
     "https://commons.wikimedia.org/wiki/Special:Redirect/file/Anonimo_-_We_Wish_You_a_Merry_Christmas.ogg",
     "https://commons.wikimedia.org/wiki/Special:Redirect/file/TRG_Banks_-_03_-_Snowfall.ogg"
@@ -2290,6 +2288,145 @@ music.addEventListener("error", () => {
 });
 
 // ==========================================
+// AUTOMATIC BACKGROUND MUSIC
+// ==========================================
+
+const musicWelcomeStyle = document.createElement("style");
+
+musicWelcomeStyle.textContent = `
+    #musicWelcome {
+        position: fixed;
+        inset: 0;
+        z-index: 99999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: rgba(3, 10, 27, 0.76);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        opacity: 1;
+        visibility: visible;
+        transition: opacity .45s ease, visibility .45s ease;
+    }
+
+    #musicWelcome.hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+    .music-welcome-card {
+        width: min(100%, 340px);
+        padding: 34px 25px;
+        text-align: center;
+        color: #fff;
+        border: 1px solid rgba(157, 234, 255, .3);
+        border-radius: 26px;
+        background: linear-gradient(145deg,
+            rgba(20, 43, 76, .96),
+            rgba(10, 18, 42, .97));
+        box-shadow: 0 20px 70px rgba(0, 0, 0, .4),
+                    0 0 35px rgba(110, 190, 255, .12);
+        animation: musicWelcomeIn .7s ease both;
+    }
+
+    .music-welcome-icon {
+        font-size: 48px;
+        margin-bottom: 14px;
+        animation: musicWelcomePulse 2s ease-in-out infinite;
+    }
+
+    .music-welcome-card h2 {
+        margin: 0 0 10px;
+        font-size: 23px;
+        color: #d9f5ff;
+    }
+
+    .music-welcome-card p {
+        margin: 0 0 24px;
+        color: #c4d4e9;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    #musicWelcomeStart {
+        width: 100%;
+        border: 0;
+        border-radius: 15px;
+        padding: 15px 20px;
+        color: #071426;
+        background: linear-gradient(135deg, #9deaff, #b7a2ff);
+        font-size: 16px;
+        font-weight: 800;
+        cursor: pointer;
+        box-shadow: 0 7px 25px rgba(120, 205, 255, .2);
+        transition: transform .2s ease, filter .2s ease;
+    }
+
+    #musicWelcomeStart:active {
+        transform: scale(.96);
+    }
+
+    #musicWelcomeStart:disabled {
+        opacity: .65;
+        cursor: wait;
+    }
+
+    @keyframes musicWelcomeIn {
+        from { opacity: 0; transform: translateY(18px) scale(.96); }
+        to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes musicWelcomePulse {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.12); }
+    }
+`;
+
+document.head.appendChild(musicWelcomeStyle);
+
+const musicWelcome = document.createElement("div");
+musicWelcome.id = "musicWelcome";
+
+musicWelcome.innerHTML = `
+    <div class="music-welcome-card">
+        <div class="music-welcome-icon">🎵</div>
+        <h2>Mujizali qish olamiga xush kelibsiz!</h2>
+        <p>Bayram kayfiyatini Jingle Bells musiqasi bilan boshlaymiz.</p>
+        <button id="musicWelcomeStart" type="button">
+            ♫ Musiqani boshlash
+        </button>
+    </div>
+`;
+
+document.body.appendChild(musicWelcome);
+
+const musicWelcomeStart = document.getElementById("musicWelcomeStart");
+
+musicWelcomeStart.addEventListener("click", async () => {
+    musicWelcomeStart.disabled = true;
+    musicWelcomeStart.textContent = "♫ Musiqa yuklanmoqda...";
+
+    try {
+        music.muted = false;
+        music.volume = Number(musicVolume?.value ?? 50) / 100;
+        await music.play();
+
+        musicWelcome.classList.add("hidden");
+
+        setTimeout(() => {
+            musicWelcome.remove();
+            musicWelcomeStyle.remove();
+        }, 500);
+
+    } catch (error) {
+        musicWelcomeStart.disabled = false;
+        musicWelcomeStart.textContent = "Qayta urinish";
+        console.error("Welcome music error:", error);
+    }
+});
+
 // 23. EFFECTS CONTROLS
 // ==========================================
 
@@ -2347,11 +2484,11 @@ const secretTranslations = {
         giftAlready: "Bu sovg‘ani allaqachon topgansan!",
         giftMessage: "Ajoyib! Yashirin sovg‘ani topding. Yana izlashda davom et!",
         allFound: "BARCHA SOVG‘ALAR TOPILDI!",
-        allMessage: "Sen barcha 5 ta yashirin sovg‘ani topding! Haqiqiy sehrli kolleksionersan!",
+        allMessage: "Siz barcha 5 ta yashirin sovg‘ani topdingiz! Haqiqiy sehrli kolleksionersiz!",
         secret: "MAXFIY SEHR!",
-        secretMessage: "Sen maxfiy tugmani topding! Yangi yil mo‘jizalari seni kutmoqda!",
+        secretMessage: "Siz maxfiy tugmani topdingiz! Yangi yil mo‘jizalari Sizni kutmoqda!",
         easter: "EASTER EGG OCHILDI!",
-        easterMessage: "Sen maxfiy kodni topding! Ajoyib!",
+        easterMessage: "Siz maxfiy kodni topdingiz! Ajoyib!",
         close: "Yopish",
         gifts: [
             "Sehrli sovg‘a",
